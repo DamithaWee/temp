@@ -1,0 +1,202 @@
+/* Using a Google Font for a classic feel */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+
+body {
+    font-family: 'Merriweather', serif;
+}
+
+/* Customizing the header section */
+header {
+    background: url('../images/hero.png') no-repeat center center;
+    background-size: cover;
+}
+
+/* Adding custom error message styles for validation */
+.error-message {
+    color: red;
+    font-size: 0.875em;
+    display: none; /* Hidden by default */
+}
+
+/* GENERAL STYLING */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* HERO SECTION STYLING */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    /* UPDATED: New background image */
+    background: url('../images/hero.png') no-repeat left center;
+    background-size: cover;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Add a dark overlay for text readability */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4); /* Slightly less dark overlay */
+    z-index: 1;
+}
+
+/* Ensure navbar and content are above the overlay */
+.navbar, .hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* HERO CONTENT (Headline, text, button) */
+.hero-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 300px;  
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
+
+.hero-content .lead {
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+    .hero-content .lead {
+        font-size: 1.2rem;
+    }
+}
+
+/* NAVIGATION BAR STYLING */
+.navbar {
+    background: transparent !important;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.navbar .nav-link {
+    color: #ffffff;
+    font-weight: 500;
+    margin: 0 1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ffc107;
+}
+
+/* CUSTOM BUTTON */
+.btn-primary-custom {
+    background-color: #e67e22;
+    border-color: #e67e22;
+    color: white;
+    padding: 0.75rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: #d35400;
+    border-color: #d35400;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+
+/* ===== FORM SECTION STYLING ===== */
+.form-section {
+    background-color: #4a3f35; /* Dark brown background from the image */
+    color: #d3bfa8; /* Light tan color for text */
+    padding: 80px 0;
+    font-family: 'Playfair Display', serif;
+}
+
+.form-section .text-content h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.form-section .text-content p {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    max-width: 450px;
+}
+
+.form-section .form-control {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 12px 15px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.form-section .form-control::placeholder {
+    color: #999;
+}
+
+/* Style for the Date of Birth input to show a placeholder */
+.form-section input[type="date"]:invalid:before {
+    content: attr(placeholder);
+    color: #999;
+}
+
+.form-section .btn-form-submit {
+    background-color: #f39c12; /* Golden-yellow color */
+    color: #4a3f35; /* Dark brown text */
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    font-family: 'Roboto', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.form-section .btn-form-submit:hover {
+    background-color: #e67e22;
+}
+
+/* Error message styles from jQuery validation */
+.form-section .error-message {
+    color: #ffc107; /* Yellow color for better visibility on dark background */
+    font-size: 0.875em;
+    padding-top: 5px;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+    .form-section .text-content {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .form-section .text-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
